@@ -145,7 +145,7 @@
         </button>
       </div>
       <div class="radar-modal-text">
-        <div>200 сом / месяц</div>
+        <div>5000 сом / месяц</div>
         <div>До 5 проверенных квартир в день, персональные фильтры и уведомления в Telegram.</div>
       </div>
       <p class="radar-modal-text">
