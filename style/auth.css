@@ -1,0 +1,409 @@
+.auth-page {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 100vh;
+  background: #050507;
+}
+
+.auth-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 64px 40px 72px;
+  border-radius: 0 28px 28px 0;
+  background: linear-gradient(180deg, #ffd1ea 0%, #ff54ab 26%, #b41e6d 56%, #3c0a25 82%, #11040b 100%);
+}
+
+.auth-promo {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.auth-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #09090c;
+  margin-bottom: 18px;
+}
+
+.auth-logo img {
+  width: 24px;
+  height: 24px;
+}
+
+.auth-promo-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.auth-promo-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 30px;
+  line-height: 1.45;
+}
+
+.auth-steps {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(44, 44, 52, 0.78);
+  color: #c2c2ce;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.step-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #a6a6b4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.auth-step.active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.auth-step.active .step-badge {
+  background: #000000;
+  color: #ffffff;
+}
+
+.auth-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+}
+
+.auth-theme-btn {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #141418;
+  border: 1px solid var(--border);
+  color: #e4e4ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.auth-theme-btn i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.auth-theme-btn:hover {
+  border-color: #424252;
+  color: #ffffff;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 396px;
+}
+
+.auth-title {
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  border-radius: 10px;
+  background: #09090d;
+  border: 1px solid var(--border);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.social-btn:hover {
+  border-color: #3f3f4e;
+}
+
+.social-btn i,
+.eye-btn i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.icon-google {
+  color: #ea4335;
+}
+
+.icon-tg {
+  color: #2aabee;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e4e4ec;
+}
+
+.field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: #2b2b33;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.field input::placeholder {
+  color: #9a9aa6;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  padding-right: 42px;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #a0a0ae;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.auth-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #000000;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.auth-footer a {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-left {
+    border-radius: 0 0 24px 24px;
+    padding: 48px 20px 36px;
+  }
+
+  .auth-right {
+    padding: 56px 20px 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row,
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-theme-btn {
+    top: 14px;
+    right: 16px;
+  }
+}
+
+.auth-error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 77, 109, 0.12);
+  border: 1px solid rgba(255, 77, 109, 0.35);
+  color: #ff8fa3;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+
+body.light .auth-page {
+  background: var(--bg);
+}
+
+body.light .auth-left {
+  background: var(--brand-gradient);
+}
+
+body.light .auth-logo {
+  background: #ffffff;
+}
+
+body.light .auth-promo-title {
+  color: var(--text);
+}
+
+body.light .auth-promo-subtitle {
+  color: #4a4a58;
+}
+
+body.light .auth-step {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  color: #545464;
+}
+
+body.light .step-badge {
+  background: #ececf4;
+  color: #545464;
+}
+
+body.light .auth-step.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+body.light .auth-step.active .step-badge {
+  background: #ffffff;
+  color: var(--accent);
+}
+
+body.light .auth-theme-btn,
+body.light .social-btn {
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+body.light .field label {
+  color: var(--text);
+}
+
+body.light .field input {
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+body.light .auth-submit {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+body.light .auth-footer a {
+  color: var(--accent);
+}

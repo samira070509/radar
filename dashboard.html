@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обзор — Радар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style/common.css">
+  <link rel="stylesheet" href="style/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="logo-box logo-light">
+          <img src="assets/logo.png" alt="Radar">
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link active" title="Обзор"><i class="ri-layout-grid-line"></i></a>
+          <a href="search.html" class="sidebar-link" title="Настройка поиска"><i class="ri-equalizer-line"></i></a>
+          <a href="check.html" class="sidebar-link" title="Проверка ссылки"><i class="ri-link"></i></a>
+          <a href="district.html" class="sidebar-link" title="Районы"><i class="ri-map-pin-line"></i></a>
+          <a href="#" class="sidebar-link" id="sidebar-fav" title="Избранное"><i class="ri-star-line"></i></a>
+          <a href="calendar.html" class="sidebar-link" title="Календарь"><i class="ri-calendar-line"></i></a>
+          <a href="#" class="sidebar-link" title="Telegram"><i class="ri-send-plane-line"></i></a>
+          <a href="#" class="sidebar-link" title="Профиль"><i class="ri-user-line"></i></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="auth.html" class="sidebar-link" title="Выйти"><i class="ri-logout-box-r-line"></i></a>
+        <a href="search.html" class="sidebar-link" title="Настройки"><i class="ri-settings-3-line"></i></a>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-header">
+        <h1 class="dash-title">Обзор</h1>
+
+        <a href="calendar.html" class="btn-white dash-cal-btn">Календарь</a>
+
+        <div class="dash-tools">
+          <div class="dash-search-box hidden" id="dash-search-box">
+            <input type="text" id="dash-search-input" placeholder="Район или комнаты...">
+          </div>
+
+          <button type="button" class="dash-icon-btn" id="theme-toggle" title="Сменить тему">
+            <i class="ri-sun-line"></i>
+          </button>
+
+          <button type="button" class="dash-icon-btn" id="search-toggle" title="Поиск">
+            <i class="ri-search-line"></i>
+          </button>
+
+          <button type="button" class="dash-icon-btn bell-btn" title="Уведомления">
+            <i class="ri-notification-3-line"></i>
+            <span class="bell-dot"></span>
+          </button>
+
+          <a href="auth.html" class="user-pill">
+            <span class="user-avatar"><i class="ri-user-line"></i></span>
+            <span id="user-name">Айда</span>
+            <i class="ri-arrow-down-s-line"></i>
+          </a>
+        </div>
+      </header>
+
+      <section class="dash-top-grid">
+        <div class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-label">Рынок: цена за м²</div>
+              <div class="chart-price" id="chart-price">1 250 $</div>
+            </div>
+            <div class="chart-badge" id="chart-badge">Сегодня · 1 250 $ / м²</div>
+          </div>
+
+          <div class="chart-canvas-wrap">
+            <canvas id="market-chart"></canvas>
+          </div>
+
+          <div class="chart-tabs" id="chart-tabs">
+            <button type="button" class="chart-tab" data-range="1Ч">1Ч</button>
+            <button type="button" class="chart-tab" data-range="24Ч">24Ч</button>
+            <button type="button" class="chart-tab" data-range="1Н">1Н</button>
+            <button type="button" class="chart-tab active" data-range="1М">1М</button>
+            <button type="button" class="chart-tab" data-range="1Г">1Г</button>
+            <button type="button" class="chart-tab" data-range="ВСЕ">ВСЕ</button>
+          </div>
+
+          <div class="chart-foot" id="chart-foot">−0,8% за сутки · Бишкек, покупка</div>
+        </div>
+
+        <div class="kpi-card kpi-found">
+          <div class="kpi-top">
+            <div class="kpi-label">Найдено сегодня</div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-sub">Подходят вам</div>
+          </div>
+          <div class="kpi-bottom">
+            <div class="kpi-icon"><i class="ri-focus-3-line"></i></div>
+            <div class="kpi-meta">+3 за день</div>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-profit">
+          <div class="kpi-top">
+            <div class="kpi-label">Выгоднее рынка</div>
+            <div class="kpi-value">−18%</div>
+            <div class="kpi-sub">В среднем</div>
+          </div>
+          <div class="kpi-bottom">
+            <div class="kpi-icon"><i class="ri-line-chart-line"></i></div>
+            <div class="kpi-meta">К похожим квартирам</div>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-limit">
+          <div class="kpi-top">
+            <div class="kpi-label">Лимит 5/день</div>
+            <div class="kpi-value">3 / 5</div>
+            <div class="kpi-sub">Уже отправлено</div>
+          </div>
+          <div class="kpi-bottom">
+            <div class="kpi-icon"><i class="ri-send-plane-line"></i></div>
+            <div class="kpi-meta">Ещё 2 сегодня</div>
+            <div class="kpi-progress">
+              <div class="kpi-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dash-bottom-grid">
+        <div class="market-block">
+          <h2 class="market-title">На рынке дешевеет на 0,8%</h2>
+
+          <div class="market-filters">
+            <select id="filter-period" class="filter-select">
+              <option value="24h">24ч</option>
+              <option value="7d">7 дней</option>
+              <option value="30d">30 дней</option>
+            </select>
+
+            <select id="filter-sort" class="filter-select">
+              <option value="discount">Лучшие скидки</option>
+              <option value="cheap">Сначала дешевле</option>
+              <option value="area">Больше площадь</option>
+              <option value="fav">Избранное</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="flats-table">
+              <thead>
+                <tr>
+                  <th>Объявление</th>
+                  <th>Цена</th>
+                  <th>Отличие от рынка</th>
+                  <th>Площадь</th>
+                  <th>Риск</th>
+                 <th class="col-fav">
+                <button type="button" class="fav-head-btn" id="fav-head-btn" title="Только избранное">
+                    <i class="ri-star-line"></i>
+                </button>
+                </th>
+                </tr>
+              </thead>
+              <tbody id="flats-tbody"></tbody>
+            </table>
+          </div>
+
+          <p class="market-note">Демонстрационные объявления и расчёты · цены в долларах США</p>
+        </div>
+
+        <aside class="pro-card card-gradient">
+          <div class="pro-content">
+            <span class="card-kicker pro-kicker">RADAR PRO</span>
+            <h3 class="pro-title">Pro: 200 сом<br>в месяц</h3>
+            <p class="pro-text">Точные квартиры в Telegram. Без дублей и лишнего шума.</p>
+            <a href="auth.html" class="btn-white pro-btn">Подключить</a>
+          </div>
+
+          <div class="pro-decor">
+            <div class="pro-shape shape-back"></div>
+            <div class="pro-shape shape-front"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+  </div>
+  <div class="dash-modal-backdrop hidden" id="listing-modal">
+    <div class="dash-modal-box">
+      <div class="dash-modal-head">
+        <h3 class="dash-modal-title" id="lm-district">Южный микрорайон</h3>
+        <button type="button" class="dash-modal-x" id="lm-close-x">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <div class="dash-modal-img">
+        <img src="assets/flat.jpg" alt="Квартира" id="lm-img">
+      </div>
+
+      <div>
+        <div class="dash-modal-sub" id="lm-title">3-комнатная · 84 м² · 4/9 этаж</div>
+        <div class="dash-modal-price" id="lm-price">72 500 $</div>
+      </div>
+
+      <p class="dash-modal-note" id="lm-note"></p>
+
+      <div class="dash-modal-actions">
+        <a href="calendar.html" class="btn-white dash-modal-full">Назначить встречу</a>
+        <button type="button" class="btn-white btn-sm" id="lm-like">Подходит</button>
+        <button type="button" class="btn-dark btn-sm" id="lm-skip">Не то</button>
+        <button type="button" class="btn-dark btn-sm" id="lm-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/modals.js"></script>
+</body>
+</html>

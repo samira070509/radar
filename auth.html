@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация — Радар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style/common.css">
+  <link rel="stylesheet" href="style/auth.css">
+</head>
+<body>
+
+  <main class="auth-page">
+    <section class="auth-left">
+      <div class="auth-promo">
+        <a href="index.html" class="logo-box auth-logo">
+          <img src="assets/logo.png" alt="Radar">
+        </a>
+
+        <h1 class="auth-promo-title">Начните с Радаром</h1>
+        <p class="auth-promo-subtitle">Всего три шага, чтобы<br>создать аккаунт.</p>
+
+        <div class="auth-steps">
+          <div class="auth-step active">
+            <span class="step-badge">1</span>
+            <span>Создайте аккаунт</span>
+          </div>
+          <div class="auth-step">
+            <span class="step-badge">2</span>
+            <span>Настройте трекеры</span>
+          </div>
+          <div class="auth-step">
+            <span class="step-badge">3</span>
+            <span>Найдите свою первую квартиру</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-right">
+      <button type="button" class="auth-theme-btn" id="theme-toggle">
+        <i class="ri-sun-line"></i>
+      </button>
+
+      <div class="auth-box">
+        <h2 class="auth-title" id="auth-title">Создать аккаунт</h2>
+        <p class="auth-subtitle" id="auth-subtitle">Заполните поля, чтобы создать аккаунт.</p>
+
+        <div class="social-grid">
+          <button type="button" class="social-btn" id="btn-google">
+            <i class="ri-google-fill icon-google"></i>
+            <span>Google</span>
+          </button>
+
+          <button type="button" class="social-btn" id="btn-telegram">
+            <i class="ri-telegram-fill icon-tg"></i>
+            <span>Telegram</span>
+          </button>
+        </div>
+
+        <div class="auth-divider">
+          <span>или</span>
+        </div>
+
+        <form class="auth-form" id="auth-form" novalidate>
+          <div class="form-row" id="name-row">
+            <div class="field">
+              <label for="first-name">Имя</label>
+              <input id="first-name" type="text" placeholder="Например, Айда">
+            </div>
+
+            <div class="field">
+              <label for="last-name">Фамилия</label>
+              <input id="last-name" type="text" placeholder="Например, Осмонова">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Эл. почта</label>
+            <input id="email" type="email" placeholder="Например, aida@gmail.com">
+          </div>
+
+          <div class="field">
+            <label for="password">Пароль</label>
+            <div class="input-wrap">
+              <input id="password" type="password" placeholder="Введите пароль">
+              <button type="button" class="eye-btn" id="toggle-pass">
+                <i class="ri-eye-off-line"></i>
+              </button>
+            </div>
+            <span class="field-hint" id="password-hint">Не менее 8 символов.</span>
+          </div>
+
+          <div class="auth-error hidden" id="auth-error"></div>
+
+          <button type="submit" class="auth-submit" id="auth-submit">Зарегистрироваться</button>
+        </form>
+
+        <p class="auth-footer">
+          <span id="auth-switch-text">Уже есть аккаунт?</span>
+          <a href="#" id="auth-switch-link">Войти</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

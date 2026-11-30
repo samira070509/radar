@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квартира в Асанбае — Радар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style/common.css">
+  <link rel="stylesheet" href="style/flat.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="logo-box logo-light">
+          <img src="assets/logo.png" alt="Radar">
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link active" title="Обзор"><i class="ri-layout-grid-line"></i></a>
+          <a href="search.html" class="sidebar-link" title="Настройка поиска"><i class="ri-equalizer-line"></i></a>
+          <a href="check.html" class="sidebar-link" title="Проверка ссылки"><i class="ri-link"></i></a>
+          <a href="district.html" class="sidebar-link" title="Районы"><i class="ri-map-pin-line"></i></a>
+          <a href="#" class="sidebar-link" id="open-fav-modal" title="Избранное"><i class="ri-star-line"></i></a>
+          <a href="calendar.html" class="sidebar-link" title="Календарь"><i class="ri-calendar-line"></i></a>
+          <a href="#" class="sidebar-link" title="Telegram"><i class="ri-send-plane-line"></i></a>
+          <a href="#" class="sidebar-link" title="Профиль"><i class="ri-user-line"></i></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="auth.html" class="sidebar-link" title="Выйти"><i class="ri-logout-box-r-line"></i></a>
+        <a href="search.html" class="sidebar-link" title="Настройки"><i class="ri-settings-3-line"></i></a>
+      </div>
+    </aside>
+
+    <main class="flat-main">
+      <header class="flat-header">
+        <div>
+          <h1 class="page-title">Квартира в Асанбае</h1>
+          <p class="page-subtitle">Бишкек · Асанбай · 68 м² · 5 из 10 этажей</p>
+        </div>
+
+        <a href="calendar.html" class="btn-white header-cal-btn">Календарь</a>
+
+        <div class="header-tools">
+          <button type="button" class="tool-btn" id="theme-toggle" title="Сменить тему">
+            <i class="ri-sun-line"></i>
+          </button>
+
+          <a href="search.html" class="tool-btn" title="Настройка поиска">
+            <i class="ri-search-line"></i>
+          </a>
+
+          <button type="button" class="tool-btn bell-btn" title="Уведомления">
+            <i class="ri-notification-3-line"></i>
+            <span class="bell-dot"></span>
+          </button>
+
+          <a href="auth.html" class="user-pill">
+            <span class="user-avatar"><i class="ri-user-line"></i></span>
+            <span id="user-name">Айда</span>
+            <i class="ri-arrow-down-s-line"></i>
+          </a>
+        </div>
+      </header>
+
+      <section class="card verdict-card">
+        <span class="verdict-kicker">ВЕРДИКТ РАДАРА</span>
+        <h2 class="verdict-title">Выгодно: −20%, риск низкий</h2>
+        <p class="verdict-text">Ниже рынка на 17 000 $. Дублей и явных признаков фейка не найдено.</p>
+      </section>
+
+      <section class="flat-grid">
+        <div class="card gallery-card">
+          <div class="gallery-main" id="gallery-main">
+            <img src="assets/flat.jpg" alt="Гостиная" id="main-photo">
+          </div>
+
+          <div class="gallery-thumbs">
+            <button type="button" class="thumb-btn" data-index="1">
+              <img src="assets/flat-kitchen.jpg" alt="Кухня">
+            </button>
+            <button type="button" class="thumb-btn" data-index="2">
+              <img src="assets/flat-bedroom.jpg" alt="Спальня">
+            </button>
+            <button type="button" class="thumb-btn" data-index="3">
+              <img src="assets/flat-plan.jpg" alt="Планировка">
+            </button>
+          </div>
+        </div>
+
+        <aside class="card price-card">
+          <div>
+            <span class="discount-badge">−20% от рынка</span>
+            <div class="flat-price">68 000 $</div>
+            <div class="flat-price-meta">
+              <p>1 000 $ / м²</p>
+              <p>Рыночная оценка: 85 000 $</p>
+            </div>
+          </div>
+
+          <a href="calendar.html" class="btn-white meet-btn">Назначить встречу</a>
+
+          <div class="price-flags">
+            <p>Собственник</p>
+            <p>Низкий риск</p>
+          </div>
+
+          <div class="price-actions">
+            <button type="button" class="btn-white" id="btn-fit">Подходит</button>
+            <button type="button" class="btn-dark" id="btn-not-fit">Не то</button>
+            <a href="https://house.kg" target="_blank" rel="noopener" class="btn-dark">Открыть house.kg</a>
+          </div>
+
+          <div class="price-source">
+            <p>Источник: house.kg + lalafo.kg</p>
+            <p>Проверено сегодня, 10:42</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="flat-grid">
+        <div class="card checks-card">
+          <h3 class="block-title">Что проверил Радар</h3>
+
+          <div class="checks-list">
+            <div class="check-row">
+              <div class="check-name">✓ Дублей нет</div>
+              <p class="check-desc">На house.kg и lalafo.kg — одно объявление, один автор.</p>
+            </div>
+
+            <div class="check-row">
+              <div class="check-name">✓ Цена ниже рынка на 20%</div>
+              <p class="check-desc">68 000 $ против 85 000 $ за похожие квартиры.</p>
+            </div>
+
+            <div class="check-row">
+              <div class="check-name">✓ Собственник</div>
+              <p class="check-desc">Профиль автора без признаков массовых публикаций.</p>
+            </div>
+
+            <div class="check-row">
+              <div class="check-name">✓ Признаков фейка не найдено</div>
+              <p class="check-desc">Нет чужих фото и аномально низкой цены.</p>
+            </div>
+          </div>
+
+          <p class="checks-note">Автоматическая проверка не гарантирует юридическую чистоту. Перед сделкой проверьте документы.</p>
+        </div>
+
+        <aside class="card district-card">
+          <h3 class="block-title">Асанбай</h3>
+
+          <div class="district-lines">
+            <p>Воздух зимой: умеренный</p>
+            <p>Парк · 300 м</p>
+            <p>Остановка · 450 м</p>
+            <p>Крупная дорога · 900 м</p>
+          </div>
+
+          <div>
+            <a href="district.html" class="btn-dark">Подробнее о районе</a>
+          </div>
+        </aside>
+      </section>
+
+      <p class="page-footnote">Демонстрационное объявление · перед сделкой проверьте документы с юристом</p>
+    </main>
+
+  </div>
+
+  <div class="modal-backdrop hidden" id="gallery-modal">
+    <div class="modal-box gallery-modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="gallery-modal-title">Гостиная · 1 / 4</h3>
+        <button type="button" class="modal-close-icon" id="gallery-close-x">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <div class="modal-photo-wrap" id="gallery-photo-wrap">
+        <img src="assets/flat.jpg" alt="Фото квартиры" id="gallery-modal-img">
+      </div>
+
+      <div class="modal-footer-btns">
+        <button type="button" class="btn-dark btn-sm" id="gallery-prev">← Предыдущее</button>
+        <button type="button" class="btn-white btn-sm" id="gallery-next">Следующее →</button>
+        <button type="button" class="btn-dark btn-sm" id="gallery-close">Закрыть галерею</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="fav-modal">
+    <div class="modal-box fav-modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">Избранные квартиры</h3>
+        <button type="button" class="modal-close-icon" id="fav-close-x">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <div class="fav-modal-actions">
+        <button type="button" class="btn-dark btn-sm" id="fav-close">Закрыть</button>
+      </div>
+
+      <div class="fav-modal-list" id="fav-modal-list"></div>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/flat.js"></script>
+  <script src="js/modals.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проверка ссылки — Радар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style/common.css">
+  <link rel="stylesheet" href="style/check.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="logo-box logo-light">
+          <img src="assets/logo.png" alt="Radar">
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" title="Обзор"><i class="ri-layout-grid-line"></i></a>
+          <a href="search.html" class="sidebar-link" title="Настройка поиска"><i class="ri-equalizer-line"></i></a>
+          <a href="check.html" class="sidebar-link active" title="Проверка ссылки"><i class="ri-link"></i></a>
+          <a href="district.html" class="sidebar-link" title="Районы"><i class="ri-map-pin-line"></i></a>
+          <a href="favorites.html" class="sidebar-link" title="Избранное"><i class="ri-star-line"></i></a>
+          <a href="calendar.html" class="sidebar-link" title="Календарь"><i class="ri-calendar-line"></i></a>
+          <a href="#" class="sidebar-link" title="Telegram"><i class="ri-send-plane-line"></i></a>
+          <a href="#" class="sidebar-link" title="Профиль"><i class="ri-user-line"></i></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="auth.html" class="sidebar-link" title="Выйти"><i class="ri-logout-box-r-line"></i></a>
+        <a href="search.html" class="sidebar-link" title="Настройки"><i class="ri-settings-3-line"></i></a>
+      </div>
+    </aside>
+
+    <main class="check-main">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Проверка ссылки</h1>
+          <p class="page-subtitle">Вставьте ссылку с house.kg, lalafo.kg или Instagram. Радар объяснит, на что обратить внимание.</p>
+        </div>
+
+        <div class="header-tools">
+          <button type="button" class="tool-btn" id="theme-toggle" title="Сменить тему">
+            <i class="ri-sun-line"></i>
+          </button>
+
+          <a href="search.html" class="tool-btn" title="Настройка поиска">
+            <i class="ri-search-line"></i>
+          </a>
+
+          <button type="button" class="tool-btn bell-btn" title="Уведомления">
+            <i class="ri-notification-3-line"></i>
+            <span class="bell-dot"></span>
+          </button>
+
+          <a href="auth.html" class="user-pill">
+            <span class="user-avatar"><i class="ri-user-line"></i></span>
+            <span id="user-name">Айда</span>
+            <i class="ri-arrow-down-s-line"></i>
+          </a>
+        </div>
+      </header>
+
+      <section class="card url-card">
+        <label class="url-label" for="link-input">Вставь ссылку на объявление</label>
+        <form class="url-form" id="check-form">
+          <input id="link-input" type="text" value="https://house.kg/details/asanbay-2-room" placeholder="https://house.kg/details/...">
+          <button type="submit" class="btn-white url-submit" id="check-btn">Проверить</button>
+        </form>
+      </section>
+
+      <section class="check-results" id="check-results">
+        <div class="card verdict-card">
+          <div class="verdict-kicker" id="res-time">ПРОВЕРКА ЗАВЕРШЕНА · СЕГОДНЯ, 10:42</div>
+          <h2 class="verdict-title" id="res-verdict">Выгодно: −20%, риск низкий</h2>
+          <div class="verdict-sub" id="res-summary">2-комн. · Асанбай · 68 м² · 68 000 $</div>
+
+          <div class="verdict-tags" id="res-tags">
+            <span class="tag-accent">−20% от рынка</span>
+            <span class="tag-plain">Собственник</span>
+            <span class="tag-plain">Нет дублей</span>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div class="card detail-card">
+            <h3 class="detail-title">Цена против рынка</h3>
+            <div class="detail-price" id="res-price">68 000 $</div>
+            <div class="price-bar">
+              <div class="price-bar-fill" id="res-bar"></div>
+            </div>
+            <div class="price-compare">
+              <span id="res-listing-price">Объявление: 68 000 $</span>
+              <span id="res-market-price">Рынок: 85 000 $</span>
+            </div>
+            <p class="detail-muted" id="res-benefit">Выгода 17 000 $ · по похожим квартирам в Асанбае</p>
+          </div>
+
+          <div class="card detail-card">
+            <h3 class="detail-title">Где ещё опубликовано</h3>
+            <div class="sources-rows" id="res-sources">
+              <p>house.kg · исходное объявление</p>
+              <p>lalafo.kg · тот же автор и цена</p>
+              <p>Instagram · совпадений нет</p>
+            </div>
+            <p class="detail-strong" id="res-sources-note">Два источника → одна квартира. Дубль не придёт повторно.</p>
+          </div>
+
+          <div class="card detail-card">
+            <h3 class="detail-title">Признаки фейка</h3>
+            <ul class="fake-list" id="res-checks">
+              <li>Чужие повторяющиеся фото — не найдены</li>
+              <li>Слишком низкая цена — нет</li>
+              <li>Контакты совпадают на площадках</li>
+            </ul>
+            <div class="risk-label" id="res-risk">Низкий риск</div>
+          </div>
+
+          <div class="card detail-card">
+            <h3 class="detail-title" id="res-owner-title">Похоже, собственник</h3>
+            <p class="detail-muted" id="res-owner-text">Один объект в профиле. Нет потока однотипных объявлений.</p>
+            <p class="detail-note">Уточните право собственности при встрече.</p>
+          </div>
+        </div>
+
+        <div class="card district-card">
+          <h3 class="detail-title" id="res-district-title">Асанбай · район подходит</h3>
+          <p class="detail-muted" id="res-district-text">Воздух зимой: умеренный · Парк 300 м · Остановка 450 м · Крупная дорога 900 м</p>
+        </div>
+
+        <div class="check-actions">
+          <a href="#" target="_blank" rel="noopener" class="btn-white" id="open-listing">Смотреть объявление</a>
+          <a href="district.html" class="btn-dark">Открыть район</a>
+          <button type="button" class="btn-dark fav-action-btn" id="check-fav-btn">
+            <i class="ri-star-line"></i>
+            <span>В избранное</span>
+          </button>
+        </div>
+
+        <p class="demo-note">Демонстрационный результат проверки · данные для UI-макета</p>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/fav.js"></script>
+  <script src="js/check.js"></script>
+  <script src="js/modals.js"></script>
+</body>
+</html>

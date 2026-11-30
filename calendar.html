@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Календарь — Радар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style/common.css">
+  <link rel="stylesheet" href="style/calendar.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="logo-box logo-light">
+          <img src="assets/logo.png" alt="Radar">
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" title="Обзор"><i class="ri-layout-grid-line"></i></a>
+          <a href="search.html" class="sidebar-link" title="Настройка поиска"><i class="ri-equalizer-line"></i></a>
+          <a href="check.html" class="sidebar-link" title="Проверка ссылки"><i class="ri-link"></i></a>
+          <a href="district.html" class="sidebar-link" title="Районы"><i class="ri-map-pin-line"></i></a>
+          <a href="dashboard.html" class="sidebar-link" title="Избранное"><i class="ri-star-line"></i></a>
+          <a href="calendar.html" class="sidebar-link active" title="Календарь"><i class="ri-calendar-line"></i></a>
+          <a href="#" class="sidebar-link" title="Telegram"><i class="ri-send-plane-line"></i></a>
+          <a href="#" class="sidebar-link" title="Профиль"><i class="ri-user-line"></i></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="auth.html" class="sidebar-link" title="Выйти"><i class="ri-logout-box-r-line"></i></a>
+        <a href="search.html" class="sidebar-link" title="Настройки"><i class="ri-settings-3-line"></i></a>
+      </div>
+    </aside>
+
+    <main class="cal-main">
+      <header class="cal-header">
+        <div>
+          <h1 class="cal-title" id="cal-page-title">Календарь</h1>
+          <p class="cal-subtitle">Просмотры и созвоны · Бишкек, UTC+6</p>
+        </div>
+
+        <div class="cal-header-tools">
+          <button type="button" class="cal-theme-btn" id="theme-toggle" title="Сменить тему">
+            <i class="ri-sun-line"></i>
+          </button>
+          <a href="dashboard.html" class="btn-dark cal-back-btn">К обзору</a>
+        </div>
+      </header>
+
+      <section id="view-calendar">
+        <div class="cal-toolbar">
+          <div class="cal-week-range">22–28 июня 2026</div>
+          <div class="cal-mode-label">Неделя</div>
+          <button type="button" class="btn-white cal-plan-btn" id="btn-open-form">Запланировать</button>
+        </div>
+
+        <div class="cal-layout">
+          <div class="cal-left-col">
+            <div class="card cal-board">
+              <div class="cal-grid-scroll">
+                <div class="cal-grid">
+                  <div class="cal-grid-head">
+                    <div class="cal-tz">UTC+6</div>
+                    <div class="cal-day-head">ПН 22</div>
+                    <div class="cal-day-head">ВТ 23</div>
+                    <div class="cal-day-head day-highlight">СР 24</div>
+                    <div class="cal-day-head">ЧТ 25</div>
+                    <div class="cal-day-head">ПТ 26</div>
+                    <div class="cal-day-head">СБ 27</div>
+                    <div class="cal-day-head">ВС 28</div>
+                  </div>
+
+                  <div class="cal-grid-body" id="cal-grid-body">
+                    <div class="cal-hours" id="cal-hours"></div>
+
+                    <div class="cal-columns" id="cal-columns">
+                      <div class="cal-col" data-day="0"></div>
+                      <div class="cal-col" data-day="1"></div>
+                      <div class="cal-col day-highlight" data-day="2"></div>
+                      <div class="cal-col" data-day="3"></div>
+                      <div class="cal-col" data-day="4"></div>
+                      <div class="cal-col" data-day="5"></div>
+                      <div class="cal-col" data-day="6"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cal-legend">
+              <span class="legend-viewing">Просмотр квартиры</span>
+              <span class="legend-call">Созвон</span>
+            </div>
+            <p class="cal-footnote">События видны только вам. Время встречи согласуйте с участником.</p>
+          </div>
+
+          <aside class="card upcoming-card">
+            <h2 class="upcoming-title">Ближайшие события</h2>
+            <div class="upcoming-count" id="upcoming-count">2 запланировано</div>
+
+            <div class="upcoming-list" id="upcoming-list"></div>
+
+            <div class="upcoming-footer" id="upcoming-footer">
+              <div class="upcoming-footer-head">Все планы — в одном месте</div>
+              <p class="upcoming-footer-text">Добавляйте просмотры и звонки, чтобы не упустить свой вариант.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-form" class="hidden">
+        <div class="cal-layout">
+          <div class="card form-card">
+            <h2 class="form-card-title">Новое событие</h2>
+
+            <div class="type-switch">
+              <button type="button" class="type-btn active" data-type="viewing">Просмотр квартиры</button>
+              <button type="button" class="type-btn" data-type="call">Созвон</button>
+            </div>
+
+            <form class="event-form" id="event-form">
+              <div class="form-field">
+                <label for="ev-listing">Объявление</label>
+                <input id="ev-listing" type="text" value="Покупка · 2-комнатная в Асанбае · 68 м²">
+              </div>
+
+              <div class="form-field">
+                <label for="ev-contact">С кем общаемся</label>
+                <input id="ev-contact" type="text" value="Собственник · контакт из объявления">
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="ev-day">Дата</label>
+                  <select id="ev-day">
+                    <option value="0">22 июня 2026 · понедельник</option>
+                    <option value="1">23 июня 2026 · вторник</option>
+                    <option value="2" selected>24 июня 2026 · среда</option>
+                    <option value="3">25 июня 2026 · четверг</option>
+                    <option value="4">26 июня 2026 · пятница</option>
+                    <option value="5">27 июня 2026 · суббота</option>
+                    <option value="6">28 июня 2026 · воскресенье</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="ev-duration">Длительность</label>
+                  <select id="ev-duration">
+                    <option value="30" selected>30 минут</option>
+                    <option value="45">45 минут</option>
+                    <option value="60">60 минут</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <div class="time-field-head">
+                  <label for="ev-time-custom">Время начала · Бишкек, UTC+6</label>
+                  <div class="time-custom-wrap">
+                    <span>Своё время</span>
+                    <input type="time" id="ev-time-custom" class="time-custom-input" value="17:00">
+                  </div>
+                </div>
+
+                <div class="time-picker-bar">
+                  <button type="button" class="time-nav-btn" id="time-prev" title="Раньше">
+                    <i class="ri-arrow-left-s-line"></i>
+                  </button>
+                  <div class="time-slots" id="time-slots"></div>
+                  <button type="button" class="time-nav-btn" id="time-next" title="Позже">
+                    <i class="ri-arrow-right-s-line"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="ev-place" id="ev-place-label">Место встречи</label>
+                <input id="ev-place" type="text" value="У дома · Асанбай, адрес уточнить у собственника">
+              </div>
+
+              <div class="remind-row">
+                <span class="remind-label">Напомнить:</span>
+                <button type="button" class="remind-btn active" data-remind="За 30 минут">За 30 минут</button>
+                <button type="button" class="remind-btn" data-remind="За 1 час">За 1 час</button>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn-dark form-cancel-btn" id="btn-cancel-form">Отмена</button>
+                <button type="submit" class="btn-white form-save-btn">Сохранить событие</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="plan-side">
+            <div class="card plan-card">
+              <h2 class="plan-heading">Ваш план</h2>
+              <h3 class="plan-type" id="plan-type">Просмотр квартиры</h3>
+
+              <div class="plan-object" id="plan-object">
+                <p>2-комнатная · 68 м²</p>
+                <p>Асанбай · покупка</p>
+                <p>68 000 $</p>
+              </div>
+
+              <div class="plan-datetime" id="plan-datetime">24 июня · 17:00–17:30</div>
+              <p class="plan-status" id="plan-status">В это время других событий нет.</p>
+
+              <p class="plan-note">Это личное планирование. Приглашение собственнику не отправляется автоматически.</p>
+            </div>
+
+            <div class="card deal-card">
+              <div class="deal-card-title">Для арендаторов и покупателей</div>
+              <p class="deal-card-sub">Какой объект планируем обсудить?</p>
+
+              <div class="deal-btns">
+                <button type="button" class="deal-opt-btn active" data-deal="buy">Покупка</button>
+                <button type="button" class="deal-opt-btn" data-deal="rent">Аренда</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-success" class="hidden">
+        <div class="cal-layout">
+          <div class="card success-card">
+            <div class="success-kicker">Сохранено в вашем календаре</div>
+            <h2 class="success-title" id="suc-title">Просмотр квартиры</h2>
+
+            <div class="success-date" id="suc-date">24 июня 2026 · среда</div>
+            <div class="success-time" id="suc-time">17:00–17:30 · Бишкек, UTC+6</div>
+
+            <div class="success-block">
+              <span class="success-label">ОБЪЯВЛЕНИЕ</span>
+              <div class="success-main" id="suc-listing">2-комнатная · 68 м² · Асанбай</div>
+              <div class="success-sub" id="suc-meta">Покупка · 68 000 $ · Собственник</div>
+            </div>
+
+            <div class="success-block">
+              <span class="success-label" id="suc-place-label">МЕСТО ВСТРЕЧИ</span>
+              <div class="success-place" id="suc-place">У дома · Асанбай, адрес уточнить у собственника</div>
+            </div>
+
+            <div class="success-remind" id="suc-remind">Напоминание за 30 минут</div>
+
+            <p class="success-note">Событие сохранено только для вас.<br>Договоритесь о времени с собственником отдельно.</p>
+
+            <div class="success-actions">
+              <button type="button" class="btn-dark success-btn" id="btn-edit-event">Изменить</button>
+              <button type="button" class="btn-white success-btn-primary" id="btn-to-calendar">К календарю</button>
+            </div>
+          </div>
+
+          <aside class="card tips-card">
+            <h2 class="tips-title" id="tips-title">Перед просмотром</h2>
+            <ul class="tips-list" id="tips-list">
+              <li>Подтвердите адрес и время</li>
+              <li>Уточните документы на квартиру</li>
+              <li>Запишите вопросы собственнику</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/modals.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Район Асанбай — Радар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style/common.css">
+  <link rel="stylesheet" href="style/district.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="logo-box logo-light">
+          <img src="assets/logo.png" alt="Radar">
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" title="Обзор"><i class="ri-layout-grid-line"></i></a>
+          <a href="search.html" class="sidebar-link" title="Настройка поиска"><i class="ri-equalizer-line"></i></a>
+          <a href="check.html" class="sidebar-link" title="Проверка ссылки"><i class="ri-link"></i></a>
+          <a href="district.html" class="sidebar-link active" title="Районы"><i class="ri-map-pin-line"></i></a>
+          <a href="dashboard.html" class="sidebar-link" title="Избранное"><i class="ri-star-line"></i></a>
+          <a href="calendar.html" class="sidebar-link" title="Календарь"><i class="ri-calendar-line"></i></a>
+          <a href="#" class="sidebar-link" title="Telegram"><i class="ri-send-plane-line"></i></a>
+          <a href="#" class="sidebar-link" title="Профиль"><i class="ri-user-line"></i></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="auth.html" class="sidebar-link" title="Выйти"><i class="ri-logout-box-r-line"></i></a>
+        <a href="search.html" class="sidebar-link" title="Настройки"><i class="ri-settings-3-line"></i></a>
+      </div>
+    </aside>
+
+    <main class="district-main">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Район Асанбай</h1>
+          <p class="page-subtitle">Юг Бишкека · ваш выбранный район</p>
+        </div>
+
+        <div class="header-tools">
+          <button type="button" class="tool-btn" id="theme-toggle" title="Сменить тему">
+            <i class="ri-sun-line"></i>
+          </button>
+
+          <a href="search.html" class="tool-btn" title="Настройка поиска">
+            <i class="ri-search-line"></i>
+          </a>
+
+          <button type="button" class="tool-btn bell-btn" title="Уведомления">
+            <i class="ri-notification-3-line"></i>
+            <span class="bell-dot"></span>
+          </button>
+
+          <a href="auth.html" class="user-pill">
+            <span class="user-avatar"><i class="ri-user-line"></i></span>
+            <span id="user-name">Айда</span>
+            <i class="ri-arrow-down-s-line"></i>
+          </a>
+        </div>
+      </header>
+
+      <section class="metrics-grid">
+        <div class="card metric-card">
+          <div class="metric-label">Воздух зимой</div>
+          <div class="metric-value">65 / 100</div>
+          <div class="metric-sub">Умеренный · зависит от погоды</div>
+          <div class="metric-bar">
+            <div class="metric-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="metric-label">До парка</div>
+          <div class="metric-value">300 м</div>
+          <div class="metric-sub">Около 4 минут пешком</div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="metric-label">Транспорт</div>
+          <div class="metric-value">450 м</div>
+          <div class="metric-sub">Ближайшая остановка</div>
+        </div>
+      </section>
+
+      <section class="map-grid">
+        <div class="card minimap-card">
+          <span class="card-kicker minimap-kicker">АСАНБАЙ / МИНИ-КАРТА</span>
+
+          <div class="minimap-nodes">
+            <div class="map-node">Жилые дома</div>
+            <div class="map-node">Парк · 300 м</div>
+            <div class="map-node map-node-active">
+              <span class="dot dot-pink"></span>
+              <span>Квартира</span>
+            </div>
+            <div class="map-node">Остановка · 450 м</div>
+          </div>
+
+          <p class="minimap-note">ул. Аалы Токомбаева · схема без точных координат</p>
+        </div>
+
+        <div class="card address-card">
+          <h2 class="address-title">Не только адрес</h2>
+
+          <div class="address-list">
+            <p>Парк · 300 м</p>
+            <p>Остановка · 450 м</p>
+            <p>Крупная дорога · 900 м</p>
+          </div>
+
+          <div class="address-risk">Низкий риск</div>
+          <p class="address-note">Воздух: 65/100. Это относительная оценка района, а не текущий AQI.</p>
+        </div>
+      </section>
+
+      <section class="card air-card">
+        <h2 class="air-title">Зимой воздух важнее вида из окна</h2>
+        <p class="air-text">Район ближе к южной части города. В отдельные дни возможен смог: перед просмотром проверьте актуальные замеры.</p>
+        <p class="air-note">Оценка и расстояния демонстрационные. Для реального сервиса нужны источники и дата обновления.</p>
+      </section>
+
+      <section class="verified-section">
+        <h2 class="verified-heading">Проверенные квартиры в районе</h2>
+
+        <div class="verified-grid">
+          <article class="card flat-card">
+            <div class="flat-photo">
+              <img src="assets/flat.jpg" alt="Квартира в Асанбае">
+              <div class="flat-photo-caption" id="flat-caption">68 м² · 2 комнаты</div>
+            </div>
+
+            <div class="flat-price" id="flat-price">68 000 $</div>
+            <div class="flat-sub" id="flat-sub">Асанбай · 2-комн. · 5/10 этаж</div>
+
+            <div class="flat-badge-wrap">
+              <span class="flat-badge" id="flat-badge">−20% от рынка</span>
+            </div>
+
+            <div class="flat-checks" id="flat-checks">
+              <span>✓ Нет дублей</span>
+              <span>✓ Собственник</span>
+            </div>
+
+            <div class="flat-meta" id="flat-meta">Риск низкий · house.kg + lalafo.kg</div>
+
+            <div class="flat-actions-row">
+              <button type="button" class="btn-white flat-btn" id="flat-like">Подходит</button>
+              <button type="button" class="btn-dark flat-btn" id="flat-skip">Не то</button>
+            </div>
+
+            <a href="calendar.html" class="btn-white flat-meet-btn">Назначить встречу</a>
+          </article>
+
+          <div class="card save-district-card">
+            <h3 class="save-title">Сохраним этот район<br>в вашем Радаре?</h3>
+            <p class="save-text">Чистый воздух, парк и остановка — отметьте важное один раз.</p>
+            <div>
+              <button type="button" class="btn-white save-btn" id="setup-asanbay">Настроить поиск в Асанбае</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/district.js"></script>
+  <script src="js/modals.js"></script>
+</body>
+</html>

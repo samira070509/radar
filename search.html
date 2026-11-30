@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройка поиска — Радар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style/common.css">
+  <link rel="stylesheet" href="style/search.css">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="logo-box logo-light">
+          <img src="assets/logo.png" alt="Radar">
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" title="Обзор"><i class="ri-layout-grid-line"></i></a>
+          <a href="search.html" class="sidebar-link active" title="Настройка поиска"><i class="ri-equalizer-line"></i></a>
+          <a href="check.html" class="sidebar-link" title="Проверка ссылки"><i class="ri-link"></i></a>
+          <a href="district.html" class="sidebar-link" title="Районы"><i class="ri-map-pin-line"></i></a>
+          <a href="#" class="sidebar-link" title="Избранное"><i class="ri-star-line"></i></a>
+          <a href="calendar.html" class="sidebar-link" title="Календарь"><i class="ri-calendar-line"></i></a>
+          <a href="#" class="sidebar-link" title="Telegram"><i class="ri-send-plane-line"></i></a>
+          <a href="#" class="sidebar-link" title="Профиль"><i class="ri-user-line"></i></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="auth.html" class="sidebar-link" title="Выйти"><i class="ri-logout-box-r-line"></i></a>
+        <a href="search.html" class="sidebar-link" title="Настройки"><i class="ri-settings-3-line"></i></a>
+      </div>
+    </aside>
+
+    <main class="search-main">
+      <button type="button" class="page-theme-btn" id="theme-toggle">
+        <i class="ri-sun-line"></i>
+      </button>
+
+      <section class="search-panel">
+        <span class="card-kicker search-kicker">01 / НАСТРОЙКА ПОИСКА</span>
+        <h1 class="search-title">Что ищем?</h1>
+        <p class="search-subtitle">Меняйте параметры — справа появится пример уведомления.</p>
+
+        <div class="deal-switch">
+          <button type="button" class="deal-btn active" data-deal="Покупка">Покупка</button>
+          <button type="button" class="deal-btn" data-deal="Аренда">Аренда</button>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Районы · можно несколько</div>
+          <div class="chips-row">
+            <button type="button" class="chip active">Асанбай</button>
+            <button type="button" class="chip active">Южные микрорайоны</button>
+            <button type="button" class="chip">Центр</button>
+            <button type="button" class="chip">Джал</button>
+            <button type="button" class="chip">Восток-5</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Бюджет, $</div>
+          <div class="budget-inputs">
+            <div class="budget-field">
+              <label for="price-min">От</label>
+              <input id="price-min" type="text" value="50 000">
+            </div>
+            <div class="budget-field">
+              <label for="price-max">До</label>
+              <input id="price-max" type="text" value="80 000">
+            </div>
+          </div>
+
+          <div class="range-slider">
+            <div class="range-track"></div>
+            <div class="range-fill" id="range-fill"></div>
+            <input type="range" id="range-min" min="20000" max="200000" step="1000" value="50000">
+            <input type="range" id="range-max" min="20000" max="200000" step="1000" value="80000">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Комнаты</div>
+          <div class="rooms-row">
+            <button type="button" class="room-btn" data-room="1">1</button>
+            <button type="button" class="room-btn active" data-room="2">2</button>
+            <button type="button" class="room-btn" data-room="3">3</button>
+            <button type="button" class="room-btn" data-room="4+">4+</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">Что важно в районе</div>
+          <div class="check-list">
+            <label class="check-item">
+              <input type="checkbox" data-feature="air" checked>
+              <span>Чистый воздух зимой</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-feature="park" checked>
+              <span>Парк рядом</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-feature="stop">
+              <span>Остановка рядом</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-feature="below" checked>
+              <span>Только ниже рынка · для инвесторов</span>
+            </label>
+          </div>
+        </div>
+
+        <a href="#" class="btn-white search-next" id="save-search">Далее → Подключить Telegram</a>
+      </section>
+
+      <section class="preview-panel">
+        <div class="preview-wrap hidden" id="preview-wrap">
+          <span class="card-kicker preview-kicker">ТАК ВЫГЛЯДИТ ВАШ РАДАР</span>
+
+          <div class="card preview-card">
+            <div class="preview-meta">
+              <span class="dot dot-pink"></span>
+              <span class="preview-brand">RADAR</span>
+              <span>·</span>
+              <span class="preview-time" id="preview-status">сейчас</span>
+            </div>
+
+            <h2 class="preview-heading">Нашлась квартира для вас</h2>
+
+            <div class="preview-img">
+              <img src="assets/flat.jpg" alt="Квартира">
+            </div>
+
+            <div class="preview-price" id="preview-price"></div>
+            <p class="preview-details" id="preview-details"></p>
+
+            <div class="preview-actions">
+              <button type="button" class="btn-white" id="btn-like">Подходит</button>
+              <button type="button" class="btn-dark" id="btn-dislike">Не то</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <h3 class="summary-title">Только то, что подходит</h3>
+          <div class="summary-lines">
+            <p id="summary-deal">Покупка · 2 комнаты</p>
+            <p id="summary-districts">Асанбай и Южные микрорайоны</p>
+            <p id="summary-budget">50 000–80 000 $</p>
+            <p>Не больше 5 квартир в день</p>
+          </div>
+          <p class="summary-note">Пример уведомления. Не реальное объявление.</p>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="js/search.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/modals.js"></script>
+</body>
+</html>
