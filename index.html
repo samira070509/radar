@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Радар — выгодные квартиры в Бишкеке</title>
+  <title>Радар — недооценённая недвижимость Бишкека</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
@@ -19,70 +19,70 @@
         <img src="assets/logo.png" alt="Radar">
       </a>
 
-      <nav class="nav">
-        <a href="#how">Как работает</a>
-        <a href="#features">Возможности</a>
-        <a href="#pricing">Цены</a>
-      </nav>
+      <div class="header-right">
+        <nav class="nav">
+          <a href="#how">Как работает</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="check.html">Проверить номер</a>
+        </nav>
 
-      <div class="header-actions">
-        <a href="auth.html?mode=login" class="header-login" id="header-login">Войти</a>
-        <div class="header-right-btns">
-          <a href="auth.html" class="btn-white" id="header-start">Начать</a>
-          <button type="button" class="theme-toggle" id="theme-toggle">
+        <div class="header-actions">
+          <a href="#" class="btn-white header-tg-btn" title="Telegram">Подключить Telegram</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" title="Сменить тему">
             <i class="ri-sun-line"></i>
           </button>
         </div>
       </div>
     </header>
 
-    <section class="hero card-gradient">
-      <div class="hero-main no-card" id="hero-main">
+    <section class="hero">
+      <div class="hero-main">
         <div class="hero-left">
-          <div class="hero-badges">
-            <div class="logo-box logo-dark">
-              <img src="assets/logo.png" alt="Radar">
-            </div>
-            <span class="pill">БИШКЕК / ПОКУПКА И АРЕНДА</span>
-            <span class="pill"><span class="dot dot-white"></span>Квартиры, которые стоит заметить</span>
-          </div>
-
-          <h1 class="hero-title">Радар сразу присылает выгодные квартиры в Бишкеке</h1>
-          <p class="hero-subtitle">Каждая проверена: цена ниже рынка, нет дублей и фейков, район подходит</p>
+          <span class="hero-kicker">БИШКЕК / НЕДООЦЕНЁННАЯ НЕДВИЖИМОСТЬ</span>
+          <h1 class="hero-title">Находи квартиры на 15% и более ниже рынка</h1>
+          <p class="hero-subtitle">Для флипперов, частных инвесторов, агентств и семей. Радар находит выгодные квартиры, проверяет продавцов и помогает оценить прибыль.</p>
 
           <div class="hero-buttons">
-            <a href="search.html" class="btn-white">Настроить поиск</a>
-            <a href="check.html" class="btn-dark">Проверить ссылку</a>
+            <a href="search.html" class="btn-white">Настроить мой Радар</a>
+            <a href="check.html" class="btn-dark">Проверить номер</a>
           </div>
 
-          <p class="hero-note">Без бесконечной ленты. До 5 точных попаданий в день.</p>
+          <div class="hero-notes">
+            <p>Базовая проверка — бесплатно. Telegram-алерты — в Investor Pro.</p>
+            <p>Не больше объявлений. Больше оснований для решения.</p>
+          </div>
         </div>
 
-        <div class="hero-card hidden" id="hero-card">
-          <div class="hero-card-meta">
-            <span class="dot dot-pink"></span>
-            <span class="meta-brand">RADAR</span>
-            <span>·</span>
-            <span class="meta-time" id="hero-card-status">сейчас</span>
+        <div class="hero-right">
+          <div class="hero-card" id="hero-card">
+            <div class="hero-card-meta">
+              <span class="dot dot-pink"></span>
+              <span class="meta-brand">RADAR</span>
+              <span>·</span>
+              <span class="meta-time" id="hero-card-status">сейчас</span>
+            </div>
+
+            <h3 class="hero-card-heading">Нашлась квартира ниже рынка</h3>
+
+            <div class="hero-card-img">
+              <img src="assets/flat.jpg" alt="Квартира">
+            </div>
+
+            <div class="hero-card-price" id="hero-card-price">2-комн., Асанбай, 68 000 $</div>
+            <p class="hero-card-details" id="hero-card-details">На 20% ниже рынка · дублей нет · собственник · парк 300 м</p>
+
+            <div class="hero-card-actions">
+              <button type="button" class="btn-white btn-sm" id="hero-like">Подходит</button>
+              <button type="button" class="btn-dark btn-sm" id="hero-dislike">Не то</button>
+            </div>
           </div>
 
-          <h3 class="hero-card-heading">Нашлась квартира для вас</h3>
-
-          <div class="hero-card-img">
-            <img src="assets/flat.jpg" alt="Квартира">
-          </div>
-
-          <div class="hero-card-price" id="hero-card-price"></div>
-          <p class="hero-card-details" id="hero-card-details"></p>
-
-          <div class="hero-card-actions">
-            <button type="button" class="btn-white btn-sm" id="hero-like">Подходит</button>
-            <button type="button" class="btn-dark btn-sm" id="hero-dislike">Не то</button>
+          <div class="hero-card-foot">
+            <p class="hero-card-calc" id="hero-card-calc">1 000 $/м² вместо 1 250 $/м² · дисконт 20%</p>
+            <p class="hero-card-disclaimer">Демонстрационный объект и расчёт. Не актуальное объявление.</p>
           </div>
         </div>
       </div>
-
-      <p class="hero-bottom">Меньше шума. Больше шансов найти своё.</p>
     </section>
 
     <section class="sources">
@@ -96,83 +96,70 @@
     </section>
 
     <section class="section" id="features">
-      <h2 class="section-title">Не ищите среди тысяч.<br>Выбирайте среди подходящих.</h2>
-      <p class="section-subtitle">Радар собирает, сравнивает и объясняет — вы решаете.</p>
+      <h2 class="section-title">Не ищи среди тысяч.<br>Выбирай среди выгодных.</h2>
+      <p class="section-subtitle">Радар собирает, сравнивает и объясняет — решение остаётся за тобой.</p>
 
-      <div class="bento-grid">
-        <div class="card span-6 bento-main">
-          <div>
-            <span class="card-kicker">01 / СРАЗУ В TELEGRAM</span>
-            <h3 class="bento-title-lg">Ваша следующая квартира.<br>В привычном чате.</h3>
-            <p class="card-text">Уведомление с ценой, проверками и причиной, почему это выгодно.</p>
-          </div>
-          <div class="bento-chip">
-            <span class="dot dot-pink"></span>
-            <span>Асанбай · 68 000 $ · новое</span>
-          </div>
+      <div class="features-grid">
+        <div class="card feature-card">
+          <div class="feature-icon"><i class="ri-line-chart-line"></i></div>
+          <h3 class="card-title">Цена ниже рынка</h3>
+          <p class="card-text">Находи дисконт от 15%. Сравнивай стоимость квартиры и цену за м² с похожими объектами района.</p>
         </div>
 
-        <div class="card span-3">
-          <div class="bento-stat">−20%</div>
-          <h3 class="card-title">Не просто дёшево.<br>Ниже рынка.</h3>
-          <p class="card-text">Сравниваем с похожими квартирами в районе.</p>
+        <div class="card feature-card">
+          <div class="feature-icon"><i class="ri-shield-check-line"></i></div>
+          <h3 class="card-title">Проверенный продавец</h3>
+          <p class="card-text">Проверяй номер: собственник или подозрительный посредник. Изучай историю контактов до просмотра.</p>
         </div>
 
-        <div class="card span-3">
-          <div class="bento-stat stat-accent">3 → 1</div>
-          <h3 class="card-title">Все площадки<br>сразу</h3>
-          <p class="card-text">house.kg, lalafo.kg и Instagram в одной ленте.</p>
+        <div class="card feature-card">
+          <div class="feature-icon"><i class="ri-focus-3-line"></i></div>
+          <h3 class="card-title">Одно объявление. Не три.</h3>
+          <p class="card-text">Проверяй ссылку на дубликаты. Одна и та же квартира с разных площадок не отвлекает повторно.</p>
         </div>
 
-        <div class="card span-3">
-          <h3 class="card-title">Одно объявление.<br>Не три сообщения.</h3>
-          <p class="card-text">Убираем повторы с разных сайтов.</p>
+        <div class="card feature-card">
+          <div class="feature-icon"><i class="ri-send-plane-line"></i></div>
+          <h3 class="card-title">Сразу в Telegram</h3>
+          <p class="card-text">Настрой район, бюджет и минимальный дисконт. Получай подходящие объекты в привычном чате.</p>
         </div>
 
-        <div class="card span-3">
-          <h3 class="card-title">Красивое фото —<br>не гарантия.</h3>
-          <p class="card-text">Предупредим о фейках и посредниках.</p>
+        <div class="card feature-card">
+          <div class="feature-icon"><i class="ri-funds-line"></i></div>
+          <h3 class="card-title">Прибыль до покупки</h3>
+          <p class="card-text">Покупка, ремонт, расходы, предполагаемая продажа и чистая прибыль — в одном расчёте.</p>
         </div>
 
-        <div class="card span-3">
-          <h3 class="card-title">Важна не только<br>квартира.</h3>
-          <p class="card-text">Воздух зимой, парк, остановка — учитываем всё.</p>
-        </div>
-
-        <div class="card span-3">
-          <h3 class="card-title">До 5 в день</h3>
-          <p class="card-text">Только проверенные варианты. Без информационного шума.</p>
-        </div>
-
-        <div class="card span-4">
-          <h3 class="card-title">Для жизни. Для инвестиций.</h3>
-          <p class="card-text">Покупка и аренда для семей и инвесторов.</p>
-        </div>
-
-        <div class="card span-4">
-          <h3 class="card-title">Меньше лишних расходов</h3>
-          <p class="card-text">Базовые сигналы до визита к юристу. Проверка не заменяет юридическую экспертизу.</p>
-        </div>
-
-        <div class="card span-4">
-          <h3 class="card-title">Начните с бесплатного</h3>
-          <p class="card-text">Базовая проверка ссылки без подписки.</p>
+        <div class="card feature-card">
+          <div class="feature-icon"><i class="ri-search-line"></i></div>
+          <h3 class="card-title">Eco-Score района</h3>
+          <p class="card-text">Оценка от 1 до 10: экология, транспорт и инфраструктура. Учитывай не только цену квартиры.</p>
         </div>
       </div>
+    </section>
 
-      <div class="grid-2 compare-grid">
-        <div class="card compare-card">
-          <span class="card-kicker">У ДРУГИХ</span>
-          <div class="compare-stat">~75%</div>
-          <h3 class="card-title">сообщений мимо фильтра</h3>
-          <p class="compare-note">PushkaKGBot · сравнение из брифа, не независимое исследование</p>
+    <section class="section audience-section">
+      <h2 class="audience-heading">Для жизни. Для инвестиций. Для команды.</h2>
+
+      <div class="audience-grid">
+        <div class="card audience-card">
+          <h3 class="card-title">Флипперам</h3>
+          <p class="card-text">Оценивай ремонт, перепродажу и чистую прибыль.</p>
         </div>
 
-        <div class="card compare-card">
-          <span class="card-kicker kicker-accent">У РАДАРА</span>
-          <div class="compare-stat">До 5</div>
-          <h3 class="card-title">проверенных квартир в день</h3>
-          <p class="compare-note">По вашему бюджету, району и условиям.</p>
+        <div class="card audience-card">
+          <h3 class="card-title">Частным инвесторам</h3>
+          <p class="card-text">Находи недооценённые объекты и сравнивай потенциал.</p>
+        </div>
+
+        <div class="card audience-card">
+          <h3 class="card-title">Агентствам</h3>
+          <p class="card-text">Работай командой до 15 сотрудников в Agency B2B.</p>
+        </div>
+
+        <div class="card audience-card">
+          <h3 class="card-title">Семьям</h3>
+          <p class="card-text">Выбирай выгодную квартиру с учётом среды и инфраструктуры.</p>
         </div>
       </div>
     </section>
@@ -180,63 +167,85 @@
     <section class="section" id="how">
       <h2 class="section-title">Три шага — и Радар на связи</h2>
 
-      <div class="grid-3">
+      <div class="steps-grid">
         <div class="card step-card">
           <div class="step-num">01</div>
-          <h3 class="card-title">Настройте поиск</h3>
-          <p class="card-text">Район, бюджет, комнаты и то, что важно рядом.</p>
+          <h3 class="card-title">Настрой свой Радар</h3>
+          <p class="card-text">Район Бишкека, бюджет в долларах и минимальный дисконт от 15%.</p>
         </div>
 
         <div class="card step-card">
-          <div class="step-num step-active">02</div>
-          <h3 class="card-title">Подключите Telegram</h3>
-          <p class="card-text">Радар будет присылать точные попадания в чат.</p>
+          <div class="step-num">02</div>
+          <h3 class="card-title">Подключи Telegram</h3>
+          <p class="card-text">Укажи @username и получай подходящие объекты в чат в Investor Pro.</p>
         </div>
 
         <div class="card step-card">
           <div class="step-num">03</div>
-          <h3 class="card-title">Получите первую квартиру</h3>
-          <p class="card-text">Посмотрите проверки и дайте обратную связь.</p>
+          <h3 class="card-title">Проверь и забронируй</h3>
+          <p class="card-text">Сравни цену, продавца, прибыль и Eco-Score. Забронируй просмотр.</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="pricing">
-      <h2 class="section-title">Меньше, чем один лишний просмотр</h2>
+      <h2 class="section-title">Инструменты под твой масштаб</h2>
+      <p class="section-subtitle">Начни с бесплатной проверки. Подключи инвестиционные инструменты, когда будешь готов.</p>
 
-      <div class="grid-2 pricing-grid">
+      <div class="pricing-grid">
         <div class="card pricing-card">
-          <span class="card-kicker">FREE / ПОПРОБОВАТЬ</span>
-          <div class="pricing-price">0 сом</div>
-          <h3 class="pricing-subtitle">Базовая проверка ссылки</h3>
+          <span class="pricing-tag">Free</span>
+          <div class="pricing-price">Бесплатно</div>
+          <div class="pricing-for">Для первых решений</div>
+
           <ul class="pricing-list">
-            <li>Поиск дублей</li>
-            <li>Сравнение цены с рынком</li>
-            <li>Базовые признаки риска</li>
+            <li>Базовая проверка объявлений</li>
+            <li>Проверка номеров продавцов</li>
+            <li>Поиск дубликатов</li>
           </ul>
-          <a href="check.html" class="btn-white">Проверить бесплатно</a>
+
+          <a href="check.html" class="btn-dark pricing-btn">Проверить бесплатно</a>
         </div>
 
-        <div class="card-gradient pricing-card pricing-pro">
-          <span class="card-kicker pricing-pro-kicker">RADAR PRO</span>
-          <div class="pricing-price">5000 сом / мес</div>
-          <h3 class="pricing-subtitle">Выгодные квартиры сами находят вас</h3>
-          <ul class="pricing-list pricing-list-light">
-            <li>До 5 проверенных вариантов в день</li>
-            <li>Ваши районы и условия</li>
-            <li>Уведомления в Telegram</li>
+        <div class="card pricing-card pricing-pro">
+          <span class="pricing-tag">Investor Pro</span>
+          <div class="pricing-price">60 $ / мес.</div>
+          <div class="pricing-for">Для флипперов и инвесторов</div>
+
+          <ul class="pricing-list">
+            <li>Telegram-алерты</li>
+            <li>Расчёт инвестиционной прибыли</li>
+            <li>Eco-Score района</li>
           </ul>
-          <a href="auth.html" class="btn-white">Подключить Pro</a>
+
+          <a href="auth.html" class="btn-white pricing-btn">Выбрать Investor Pro</a>
+        </div>
+
+        <div class="card pricing-card">
+          <span class="pricing-tag">Agency B2B</span>
+          <div class="pricing-price">500 $ / мес.</div>
+          <div class="pricing-for">Для агентств недвижимости</div>
+
+          <ul class="pricing-list">
+            <li>Возможности Investor Pro</li>
+            <li>Командный доступ</li>
+            <li>До 15 сотрудников</li>
+          </ul>
+
+          <a href="auth.html" class="btn-dark pricing-btn pro-btn">Подключить команду</a>
         </div>
       </div>
+
+      <p class="pricing-footnote">Базовая проверка номеров и объявлений — в Free. Telegram-алерты, расчёт прибыли и Eco-Score — в Investor Pro.</p>
     </section>
 
     <section class="section">
-      <div class="cta card-gradient">
-        <h2 class="cta-title">Ваша квартира уже где-то есть.<br>Пусть Радар её заметит.</h2>
-        <p class="cta-subtitle">Настройте поиск за пару минут. Остальное — наша работа.</p>
-        <div>
+      <div class="cta">
+        <h2 class="cta-title">Твоя следующая сделка<br>может быть ниже рынка.</h2>
+        <p class="cta-subtitle">Пусть Радар найдёт её. А ты — проверь цифры и прими решение.</p>
+        <div class="cta-buttons">
           <a href="search.html" class="btn-white">Настроить мой Радар</a>
+          <a href="check.html" class="btn-dark">Проверить бесплатно</a>
         </div>
       </div>
     </section>
@@ -248,7 +257,7 @@
         </a>
         <div class="footer-copy">
           <div>© RADAR, 2026</div>
-          <div>Квартиры Бишкека без лишнего шума</div>
+          <div>Недооценённая недвижимость Бишкека</div>
         </div>
       </div>
 

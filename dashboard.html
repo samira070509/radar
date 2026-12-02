@@ -42,22 +42,22 @@
       <header class="dash-header">
         <h1 class="dash-title">Обзор</h1>
 
-        <a href="calendar.html" class="btn-white dash-cal-btn">Календарь</a>
+        <a href="calendar.html" class="btn-white header-cal-btn">Календарь</a>
 
-        <div class="dash-tools">
+        <div class="header-tools">
           <div class="dash-search-box hidden" id="dash-search-box">
             <input type="text" id="dash-search-input" placeholder="Район или комнаты...">
           </div>
 
-          <button type="button" class="dash-icon-btn" id="theme-toggle" title="Сменить тему">
+          <button type="button" class="tool-btn" id="theme-toggle" title="Сменить тему">
             <i class="ri-sun-line"></i>
           </button>
 
-          <button type="button" class="dash-icon-btn" id="search-toggle" title="Поиск">
+          <button type="button" class="tool-btn" id="search-toggle" title="Поиск по таблице">
             <i class="ri-search-line"></i>
           </button>
 
-          <button type="button" class="dash-icon-btn bell-btn" title="Уведомления">
+          <button type="button" class="tool-btn bell-btn" title="Уведомления">
             <i class="ri-notification-3-line"></i>
             <span class="bell-dot"></span>
           </button>
@@ -70,9 +70,74 @@
         </div>
       </header>
 
-      <section class="dash-top-grid">
+      <section class="quick-grid">
+        <form class="card quick-radar-card" id="quick-radar-form">
+          <div class="quick-card-head">
+            <h2 class="quick-card-title">Настрой свой Радар</h2>
+            <span class="quick-card-note">От дисконта — к сделке</span>
+          </div>
+
+          <div class="quick-row-3">
+            <div class="quick-field">
+              <label for="qr-district">Район Бишкека</label>
+              <select id="qr-district">
+                <option value="Асанбай" selected>Асанбай</option>
+                <option value="Южный мкр.">Южный мкр.</option>
+                <option value="Джал">Джал</option>
+                <option value="Центр">Центр</option>
+                <option value="Восток-5">Восток-5</option>
+              </select>
+            </div>
+
+            <div class="quick-field">
+              <label for="qr-budget">Бюджет, $</label>
+              <input id="qr-budget" type="text" value="50 000 – 80 000">
+            </div>
+
+            <div class="quick-field">
+              <label for="qr-discount">Мин. дисконт</label>
+              <select id="qr-discount">
+                <option value="15" selected>от 15%</option>
+                <option value="20">от 20%</option>
+                <option value="10">от 10%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quick-row-2">
+            <div class="quick-field">
+              <label for="qr-tg">Telegram</label>
+              <input id="qr-tg" type="text" placeholder="@username">
+            </div>
+
+            <div class="quick-field">
+              <label for="qr-submit">Telegram-алерты доступны в Investor Pro</label>
+              <button type="submit" class="btn-white quick-submit-btn" id="qr-submit">Подключить Telegram и создать радар</button>
+            </div>
+          </div>
+
+          <p class="quick-foot" id="qr-status">1. Укажи параметры → 2. Подключи Telegram. Подходящие объекты придут в чат.</p>
+        </form>
+
+        <form class="card phone-check-card" id="phone-check-form">
+          <h2 class="quick-card-title">Кто продаёт квартиру?</h2>
+
+          <div class="quick-field">
+            <label for="phone-input">Телефон продавца</label>
+            <input id="phone-input" type="tel" placeholder="+996 · номер телефона">
+          </div>
+
+          <button type="submit" class="btn-dark phone-check-btn" id="phone-check-btn">Проверить номер бесплатно</button>
+
+          <div class="phone-result hidden" id="phone-result"></div>
+
+          <p class="quick-foot">Собственник или посредник: история публикаций, совпадения контактов и признаки риска.</p>
+        </form>
+      </section>
+
+      <section class="stats-grid">
         <div class="card chart-card">
-          <div class="chart-head">
+          <div class="chart-top">
             <div>
               <div class="chart-label">Рынок: цена за м²</div>
               <div class="chart-price" id="chart-price">1 250 $</div>
@@ -80,11 +145,11 @@
             <div class="chart-badge" id="chart-badge">Сегодня · 1 250 $ / м²</div>
           </div>
 
-          <div class="chart-canvas-wrap">
+          <div class="chart-wrap">
             <canvas id="market-chart"></canvas>
           </div>
 
-          <div class="chart-tabs" id="chart-tabs">
+          <div class="chart-tabs">
             <button type="button" class="chart-tab" data-range="1Ч">1Ч</button>
             <button type="button" class="chart-tab" data-range="24Ч">24Ч</button>
             <button type="button" class="chart-tab" data-range="1Н">1Н</button>
@@ -108,7 +173,7 @@
           </div>
         </div>
 
-        <div class="kpi-card kpi-profit">
+        <div class="kpi-card kpi-discount">
           <div class="kpi-top">
             <div class="kpi-label">Выгоднее рынка</div>
             <div class="kpi-value">−18%</div>
@@ -136,19 +201,19 @@
         </div>
       </section>
 
-      <section class="dash-bottom-grid">
-        <div class="market-block">
-          <h2 class="market-title">На рынке дешевеет на 0,8%</h2>
+      <section class="content-grid">
+        <div class="listings-col">
+          <h2 class="section-heading">На рынке дешевеет на 0,8%</h2>
 
-          <div class="market-filters">
+          <div class="filters-row">
             <select id="filter-period" class="filter-select">
-              <option value="24h">24ч</option>
+              <option value="24h" selected>24ч</option>
               <option value="7d">7 дней</option>
               <option value="30d">30 дней</option>
             </select>
 
             <select id="filter-sort" class="filter-select">
-              <option value="discount">Лучшие скидки</option>
+              <option value="discount" selected>Лучшие скидки</option>
               <option value="cheap">Сначала дешевле</option>
               <option value="area">Больше площадь</option>
               <option value="fav">Избранное</option>
@@ -159,42 +224,87 @@
             <table class="flats-table">
               <thead>
                 <tr>
-                  <th>Объявление</th>
+                  <th>Объявления</th>
                   <th>Цена</th>
                   <th>Отличие от рынка</th>
                   <th>Площадь</th>
                   <th>Риск</th>
-                 <th class="col-fav">
-                <button type="button" class="fav-head-btn" id="fav-head-btn" title="Только избранное">
-                    <i class="ri-star-line"></i>
-                </button>
-                </th>
+                  <th class="col-fav">
+                    <button type="button" class="fav-head-btn" id="fav-head-btn" title="Только избранное">
+                      <i class="ri-star-line"></i>
+                    </button>
+                  </th>
                 </tr>
               </thead>
               <tbody id="flats-tbody"></tbody>
             </table>
           </div>
-
-          <p class="market-note">Демонстрационные объявления и расчёты · цены в долларах США</p>
         </div>
 
-        <aside class="pro-card card-gradient">
+        <aside class="pro-card">
           <div class="pro-content">
-            <span class="card-kicker pro-kicker">RADAR PRO</span>
-            <h3 class="pro-title">Subscription: 5000 сом<br>в месяц</h3>
+            <span class="pro-kicker">Investor Pro</span>
+            <h3 class="pro-title">Investor Pro<br>60 $ / мес.</h3>
             <p class="pro-text">Точные квартиры в Telegram. Без дублей и лишнего шума.</p>
-            <a href="auth.html" class="btn-white pro-btn">Подключить</a>
+            <button type="button" class="btn-white pro-btn">Подключить</button>
           </div>
-
-          <div class="pro-decor">
-            <div class="pro-shape shape-back"></div>
-            <div class="pro-shape shape-front"></div>
-          </div>
+          <div class="pro-decor"></div>
         </aside>
       </section>
+
+      <section class="card how-banner">
+        <h2 class="how-banner-title">Как работает Radar</h2>
+        <div class="how-banner-steps">01 &nbsp;Настрой район, бюджет и дисконт от 15% &nbsp;→&nbsp; 02 &nbsp;Подключи Telegram и получай алерты</div>
+        <p class="how-banner-note">Проверка номера и бронирование просмотра доступны прямо из рабочего экрана — без длинной регистрации.</p>
+      </section>
+
+      <section class="dash-pricing">
+        <h2 class="dash-pricing-heading">Инструменты под твой масштаб</h2>
+
+        <div class="dash-pricing-grid">
+          <div class="card dash-plan-card">
+            <span class="dash-plan-tag">Free</span>
+            <div class="dash-plan-price">Бесплатно</div>
+            <div class="dash-plan-for">Для первого решения</div>
+            <ul class="dash-plan-list">
+              <li>Базовая проверка объявлений</li>
+              <li>Проверка номеров продавцов</li>
+              <li>Поиск дубликатов</li>
+            </ul>
+            <a href="check.html" class="btn-dark dash-plan-btn">Проверить бесплатно</a>
+          </div>
+
+          <div class="card dash-plan-card dash-plan-featured">
+            <span class="dash-plan-tag">Investor Pro</span>
+            <div class="dash-plan-price">60 $ / мес.</div>
+            <div class="dash-plan-for">Для флипперов и инвесторов</div>
+            <ul class="dash-plan-list">
+              <li>Telegram-алерты</li>
+              <li>Расчёт инвестиционной прибыли</li>
+              <li>Eco-Score района</li>
+            </ul>
+            <button type="button" class="btn-white dash-plan-btn pro-btn">Выбрать Investor Pro</button>
+          </div>
+
+          <div class="card dash-plan-card">
+            <span class="dash-plan-tag">Agency B2B</span>
+            <div class="dash-plan-price">500 $ / мес.</div>
+            <div class="dash-plan-for">Для агентств недвижимости</div>
+            <ul class="dash-plan-list">
+              <li>Возможности Investor Pro</li>
+              <li>Командный доступ</li>
+              <li>До 15 сотрудников</li>
+            </ul>
+            <button type="button" class="btn-dark dash-plan-btn pro-btn">Подключить команду</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="dash-footnote">Демонстрационные объявления и расчёты · цены в долларах США</p>
     </main>
 
   </div>
+
   <div class="dash-modal-backdrop hidden" id="listing-modal">
     <div class="dash-modal-box">
       <div class="dash-modal-head">
@@ -216,7 +326,7 @@
       <p class="dash-modal-note" id="lm-note"></p>
 
       <div class="dash-modal-actions">
-        <a href="calendar.html" class="btn-white dash-modal-full">Назначить встречу</a>
+        <a href="calendar.html?new=1" class="btn-white dash-modal-full">Назначить встречу</a>
         <button type="button" class="btn-white btn-sm" id="lm-like">Подходит</button>
         <button type="button" class="btn-dark btn-sm" id="lm-skip">Не то</button>
         <button type="button" class="btn-dark btn-sm" id="lm-close">Закрыть</button>

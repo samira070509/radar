@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Проверка ссылки — Радар</title>
+  <title>Проверка номера и ссылки — Радар</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
@@ -25,7 +25,7 @@
           <a href="search.html" class="sidebar-link" title="Настройка поиска"><i class="ri-equalizer-line"></i></a>
           <a href="check.html" class="sidebar-link active" title="Проверка ссылки"><i class="ri-link"></i></a>
           <a href="district.html" class="sidebar-link" title="Районы"><i class="ri-map-pin-line"></i></a>
-          <a href="favorites.html" class="sidebar-link" title="Избранное"><i class="ri-star-line"></i></a>
+          <a href="dashboard.html" class="sidebar-link" title="Избранное"><i class="ri-star-line"></i></a>
           <a href="calendar.html" class="sidebar-link" title="Календарь"><i class="ri-calendar-line"></i></a>
           <a href="#" class="sidebar-link" title="Telegram"><i class="ri-send-plane-line"></i></a>
           <a href="#" class="sidebar-link" title="Профиль"><i class="ri-user-line"></i></a>
@@ -41,8 +41,8 @@
     <main class="check-main">
       <header class="page-header">
         <div>
-          <h1 class="page-title">Проверка ссылки</h1>
-          <p class="page-subtitle">Вставьте ссылку с house.kg, lalafo.kg или Instagram. Радар объяснит, на что обратить внимание.</p>
+          <h1 class="page-title">Проверка номера и ссылки</h1>
+          <p class="page-subtitle">Узнай, кто продаёт квартиру, и проверь объявление на дубликаты. Базовые проверки — бесплатно.</p>
         </div>
 
         <div class="header-tools">
@@ -66,6 +66,37 @@
           </a>
         </div>
       </header>
+
+      <section class="phone-grid">
+        <form class="card phone-check-card" id="phone-check-form">
+          <h2 class="detail-title">Кто продаёт квартиру?</h2>
+
+          <div class="phone-field">
+            <label for="phone-input">Телефон продавца</label>
+            <input id="phone-input" type="tel" placeholder="+996 · номер телефона">
+          </div>
+
+          <button type="submit" class="btn-dark phone-check-btn" id="phone-check-btn">Проверить номер бесплатно</button>
+
+          <div class="phone-result hidden" id="phone-result"></div>
+
+          <p class="phone-foot">Собственник или посредник: история публикаций, совпадения контактов и признаки риска.</p>
+        </form>
+
+        <div class="card trust-card">
+          <h2 class="detail-title">Индекс доверия · демо</h2>
+
+          <div class="trust-item" id="trust-owner">
+            <div class="trust-item-title">Вероятно собственник</div>
+            <p class="detail-muted">Пример: один объект, контакты совпадают на площадках. Право собственности нужно подтвердить документами.</p>
+          </div>
+
+          <div class="trust-item" id="trust-agent">
+            <div class="trust-item-title">Подозрительный посредник</div>
+            <p class="detail-muted">Пример: много разных объектов и повторяющиеся контакты. Проверь полномочия продавца до внесения задатка.</p>
+          </div>
+        </div>
+      </section>
 
       <section class="card url-card">
         <label class="url-label" for="link-input">Вставь ссылку на объявление</label>
@@ -135,12 +166,8 @@
         </div>
 
         <div class="check-actions">
-          <a href="#" target="_blank" rel="noopener" class="btn-white" id="open-listing">Смотреть объявление</a>
+          <a href="https://house.kg" target="_blank" rel="noopener" class="btn-white" id="open-listing">Смотреть объявление</a>
           <a href="district.html" class="btn-dark">Открыть район</a>
-          <button type="button" class="btn-dark fav-action-btn" id="check-fav-btn">
-            <i class="ri-star-line"></i>
-            <span>В избранное</span>
-          </button>
         </div>
 
         <p class="demo-note">Демонстрационный результат проверки · данные для UI-макета</p>
@@ -150,7 +177,6 @@
   </div>
 
   <script src="js/theme.js"></script>
-  <script src="js/fav.js"></script>
   <script src="js/check.js"></script>
   <script src="js/modals.js"></script>
 </body>
