@@ -139,17 +139,20 @@
 
     openModal(`
       <div class="radar-modal-head">
-        <h3 class="radar-modal-title">RADAR PRO</h3>
+        <h3 class="radar-modal-title">Investor Pro</h3>
         <button type="button" class="radar-modal-x" data-close-modal>
           <i class="ri-close-line"></i>
         </button>
       </div>
       <div class="radar-modal-text">
-        <div>5000 сом / месяц</div>
-        <div>До 5 проверенных квартир в день, персональные фильтры и уведомления в Telegram.</div>
+        <div>60 $ / месяц</div>
+        <div>Telegram-алерты, расчёт прибыли и Eco-Score.</div>
       </div>
       <p class="radar-modal-text">
-        Это демонстрация тарифа. Деньги не списываются.
+        Agency B2B — 500 $ / месяц, до 15 сотрудников.
+      </p>
+      <p class="radar-modal-text">
+        Демонстрация тарифа. Деньги не списываются.
       </p>
       <div class="radar-modal-actions">
         <button type="button" class="btn-white" id="pro-try-btn">
@@ -158,7 +161,7 @@
         <button type="button" class="btn-dark" data-close-modal>Закрыть</button>
       </div>
       <div class="radar-modal-status ${isPro ? 'connected' : ''}" id="pro-status">
-        ${isPro ? 'Тариф Pro активен в демо ✓' : ''}
+        ${isPro ? 'Тариф Investor Pro активен в демо ✓' : ''}
       </div>
     `);
 
@@ -169,7 +172,7 @@
       const next = localStorage.getItem('radarProActive') !== '1';
       localStorage.setItem('radarProActive', next ? '1' : '0');
       tryBtn.textContent = next ? 'Отключить Pro в демо' : 'Попробовать Pro в демо';
-      statusEl.textContent = next ? 'Тариф Pro активен в демо ✓' : '';
+      statusEl.textContent = next ? 'Тариф Investor Pro активен в демо ✓' : '';
       statusEl.classList.toggle('connected', next);
     });
   }

@@ -15,6 +15,18 @@ const chartPriceEl = document.getElementById('chart-price');
 const chartBadgeEl = document.getElementById('chart-badge');
 const chartFootEl = document.getElementById('chart-foot');
 
+const quickRadarForm = document.getElementById('quick-radar-form');
+const qrDistrict = document.getElementById('qr-district');
+const qrBudget = document.getElementById('qr-budget');
+const qrDiscount = document.getElementById('qr-discount');
+const qrTg = document.getElementById('qr-tg');
+const qrStatus = document.getElementById('qr-status');
+
+const phoneCheckForm = document.getElementById('phone-check-form');
+const phoneInput = document.getElementById('phone-input');
+const phoneCheckBtn = document.getElementById('phone-check-btn');
+const phoneResult = document.getElementById('phone-result');
+
 const userRaw = localStorage.getItem('radarUser');
 if (userRaw && userNameEl) {
   try {
@@ -28,6 +40,93 @@ if (userRaw && userNameEl) {
 if (logoutLink) {
   logoutLink.addEventListener('click', () => {
     localStorage.removeItem('radarUser');
+  });
+}
+
+try {
+  const savedSearch = JSON.parse(localStorage.getItem('radarSearch'));
+  if (savedSearch) {
+    if (savedSearch.districts && savedSearch.districts.length && qrDistrict) {
+      const opt = Array.from(qrDistrict.options).find(o => o.value === savedSearch.districts[0]);
+      if (opt) qrDistrict.value = opt.value;
+    }
+    if (savedSearch.min && savedSearch.max && qrBudget) {
+      const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      qrBudget.value = `${fmt(savedSearch.min)} – ${fmt(savedSearch.max)}`;
+    }
+    if (savedSearch.telegram && qrTg) {
+      qrTg.value = savedSearch.telegram;
+    }
+  }
+} catch (e) {}
+
+if (quickRadarForm) {
+  quickRadarForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nums = (qrBudget.value || '').match(/\d+/g) || [];
+    const joined = nums.map(Number);
+    const tg = qrTg.value.trim();
+
+    let prev = {};
+    try {
+      prev = JSON.parse(localStorage.getItem('radarSearch')) || {};
+    } catch (err) {}
+
+    localStorage.setItem('radarSearch', JSON.stringify({
+      ...prev,
+      configured: true,
+      deal: prev.deal || 'Покупка',
+      districts: [qrDistrict.value],
+      min: joined[0] >= 1000 ? joined[0] : (prev.min || 50000),
+      max: joined[1] >= 1000 ? joined[1] : (prev.max || 80000),
+      discount: Number(qrDiscount.value) || 15,
+      telegram: tg
+    }));
+
+    qrStatus.textContent = tg
+      ? `Радар создан: ${qrDistrict.value}, скидка от ${qrDiscount.value}%, алерты для ${tg} ✓`
+      : `Параметры сохранены (${qrDistrict.value}, от ${qrDiscount.value}%). Подключите Telegram для алертов ✓`;
+    qrStatus.classList.add('ok');
+
+    if (window.radarModals && typeof window.radarModals.openTelegram === 'function') {
+      window.radarModals.openTelegram();
+    }
+  });
+}
+
+if (phoneCheckForm) {
+  phoneCheckForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = phoneInput.value.trim();
+    const digits = raw.replace(/\D/g, '');
+
+    if (digits.length < 6) {
+      phoneResult.textContent = 'Введите минимум 6 цифр номера, например +996 555 123 456.';
+      phoneResult.classList.add('warn');
+      phoneResult.classList.remove('hidden');
+      phoneInput.focus();
+      return;
+    }
+
+    phoneCheckBtn.textContent = 'Проверяем...';
+    phoneCheckBtn.disabled = true;
+
+    setTimeout(() => {
+      const lastDigit = Number(digits[digits.length - 1]);
+      const isAgent = lastDigit % 3 === 0;
+
+      if (isAgent) {
+        phoneResult.innerHTML = '<strong>Вероятно, посредник</strong> · 7 похожих объявлений за 30 дней · риск средний. Проверьте документы на право собственности.';
+        phoneResult.classList.add('warn');
+      } else {
+        phoneResult.innerHTML = '<strong>Похоже, собственник</strong> · 1 активное объявление на house.kg и lalafo.kg · дублей и жалоб не найдено · риск низкий.';
+        phoneResult.classList.remove('warn');
+      }
+
+      phoneResult.classList.remove('hidden');
+      phoneCheckBtn.textContent = 'Проверить номер бесплатно';
+      phoneCheckBtn.disabled = false;
+    }, 350);
   });
 }
 
@@ -81,7 +180,7 @@ function buildChart() {
   const isLight = document.body.classList.contains('light');
   const lineColor = isLight ? '#724ca8' : '#ffffff';
 
-  const gradient = ctx.createLinearGradient(0, 0, 0, 140);
+  const gradient = ctx.createLinearGradient(0, 0, 0, 130);
   if (isLight) {
     gradient.addColorStop(0, 'rgba(114, 76, 168, 0.22)');
     gradient.addColorStop(1, 'rgba(114, 76, 168, 0.02)');
@@ -157,12 +256,13 @@ const listings = [
   {
     id: 1,
     title: '2-комнатная · 68 м²',
-    
     district: 'Асанбай',
     price: 68000,
     diff: -20,
     area: 68,
     risk: 'Низкий',
+    floor: '5/10 этаж',
+    note: '−20% от рынка · Низкий риск',
     period: ['24h', '7d', '30d'],
     img: 'assets/flat.jpg'
   },
@@ -170,12 +270,12 @@ const listings = [
     id: 2,
     title: '3-комнатная · 84 м²',
     district: 'Южный мкр.',
-    floor: '4/9 этаж', 
-    note: '−16% от рынка · Низкий риск',
     price: 72500,
     diff: -16,
     area: 84,
     risk: 'Низкий',
+    floor: '4/9 этаж',
+    note: '−16% от рынка · Низкий риск',
     period: ['24h', '7d', '30d'],
     img: 'assets/flat.jpg'
   },
@@ -183,12 +283,12 @@ const listings = [
     id: 3,
     title: '1-комнатная · 42 м²',
     district: 'Джал',
-    floor: '6/12 этаж', 
-    note: '−18% от рынка · Средний риск. Проверьте документы.',
     price: 54000,
     diff: -18,
     area: 42,
     risk: 'Средний',
+    floor: '6/12 этаж',
+    note: '−18% от рынка · Средний риск. Проверьте документы.',
     period: ['24h', '7d', '30d'],
     img: 'assets/flat.jpg'
   },
@@ -200,6 +300,8 @@ const listings = [
     diff: 4,
     area: 45,
     risk: 'Средний',
+    floor: '',
+    note: '+4% к рынку · Средний риск',
     period: ['24h', '7d', '30d'],
     img: 'assets/flat.jpg'
   },
@@ -211,6 +313,8 @@ const listings = [
     diff: -12,
     area: 62,
     risk: 'Низкий',
+    floor: '3/9 этаж',
+    note: '−12% от рынка · Низкий риск',
     period: ['7d', '30d'],
     img: 'assets/flat.jpg'
   }
@@ -367,6 +471,7 @@ if (sidebarDash) {
 
 buildChart();
 renderTable();
+
 const listingModal = document.getElementById('listing-modal');
 const lmDistrict = document.getElementById('lm-district');
 const lmImg = document.getElementById('lm-img');
