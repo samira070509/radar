@@ -56,23 +56,23 @@
 
 .hero {
   border-radius: 28px;
-  padding: 130px 44px 52px;
+  padding: 108px 44px 52px;
   margin-bottom: 32px;
   background: linear-gradient(
     180deg,
     #ff88ce 0%,
-    #e82c91 28%,
-    #520f35 64%,
-    #0a0a0d 100%
+    #e82c91 26%,
+    #4c0d31 62%,
+    #000000 96%
   );
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: none;
 }
 
 .hero-main {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 44px;
-  align-items: start;
+  align-items: center;
 }
 
 .hero-kicker {
@@ -86,7 +86,7 @@
 }
 
 .hero-title {
-  font-size: clamp(32px, 4.4vw, 54px);
+  font-size: clamp(32px, 4.2vw, 52px);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.025em;
@@ -403,10 +403,10 @@
     180deg,
     #ff88ce 0%,
     #e82c91 34%,
-    #520f35 72%,
-    #0a0a0d 100%
+    #4c0d31 72%,
+    #000000 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: none;
 }
 
 .cta-title {
@@ -476,8 +476,15 @@
   color: var(--text);
 }
 
+/* === СВЕТЛАЯ ТЕМА === */
+
 body.light .nav {
   color: #545464;
+}
+
+body.light .header-tg-btn {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 body.light .theme-toggle {
@@ -490,24 +497,49 @@ body.light .hero,
 body.light .cta {
   background: linear-gradient(
     180deg,
-    #b794e8 0%,
-    #724ca8 44%,
-    #3d2464 82%,
-    #1f1235 100%
+    #e6d7fa 0%,
+    #ba94e8 28%,
+    #e8ddf8 60%,
+    #ffffff 100%
   );
-  border-color: rgba(114, 76, 168, 0.25);
+  border: 1px solid #ece5f6;
+}
+
+body.light .hero-kicker {
+  color: #4d3575;
+}
+
+body.light .hero-title,
+body.light .cta-title {
+  color: #111116;
+}
+
+body.light .hero-subtitle,
+body.light .cta-subtitle {
+  color: #3e3e4d;
+}
+
+body.light .hero-notes {
+  color: #5e5e6e;
 }
 
 body.light .hero-buttons .btn-white,
-body.light .cta-buttons .btn-white,
-body.light .hero-card .btn-white {
+body.light .cta-buttons .btn-white {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+body.light .hero-buttons .btn-dark,
+body.light .cta-buttons .btn-dark {
   background: #ffffff;
+  border-color: #dcdce6;
   color: #16161d;
 }
 
 body.light .hero-card {
   background: #ffffff;
-  border-color: #e4e4ec;
+  border-color: #ebe6f4;
+  box-shadow: 0 12px 32px rgba(114, 76, 168, 0.08);
   color: #16161d;
 }
 
@@ -516,8 +548,12 @@ body.light .hero-card-details {
   color: #646474;
 }
 
+body.light .hero-card .dot-pink {
+  background: var(--accent);
+}
+
 body.light .meta-brand {
-  color: #16161d;
+  color: var(--accent);
 }
 
 body.light .hero-card .btn-white {
@@ -529,6 +565,18 @@ body.light .hero-card .btn-dark {
   background: #ffffff;
   border-color: #dcdce6;
   color: #16161d;
+}
+
+body.light .hero-card-calc {
+  color: #16161d;
+}
+
+body.light .hero-card-disclaimer {
+  color: #6c6c7c;
+}
+
+body.light .sources-tg {
+  color: var(--accent);
 }
 
 body.light .feature-icon {
